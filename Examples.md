@@ -60,7 +60,7 @@ Matching Examples:
    Result: Firefox Source Docs - Main Page
   Comment: Matches the exact URL "https://firefox-source-docs.mozilla.org/", no more no less
 
- Handling Quoted Search Phrases:
+ Handling Quoted Search Phrases: (v0.9.4+)
  -------------------------------
    Search: q="([^"]+)"
     Title: $1
@@ -69,7 +69,7 @@ Matching Examples:
    Result: exact+phrase
   Comment: Automatically decodes %22 into literal quotes (") for matching and capturing.
 
- Cleaner Titles for Spaces and Symbols:
+ Cleaner Titles for Spaces and Symbols: (v0.9.4+)
  --------------------------------------
    Search: topic=([^&]+)
     Title: Topic: $1
@@ -78,7 +78,7 @@ Matching Examples:
    Result: Topic: My Project+Design
   Comment: Decodes %20 (space) and %2B (+) in the captured group for a human-readable title.
 
- International/Unicode Support:
+ International/Unicode Support: (v0.9.4+)
  ------------------------------
    Search: q=(你好)
     Title: $1
