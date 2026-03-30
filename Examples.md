@@ -59,4 +59,31 @@ Matching Examples:
   Tab URL: https://firefox-source-docs.mozilla.org/contributing/contribution_quickref.html <-- Does not match
    Result: Firefox Source Docs - Main Page
   Comment: Matches the exact URL "https://firefox-source-docs.mozilla.org/", no more no less
+
+ Handling Quoted Search Phrases:
+ -------------------------------
+   Search: q="([^"]+)"
+    Title: $1
+  Tab URL: https://somewebsite.com/?q=%22exact+phrase%22 <-- Matches
+  Tab URL: https://somewebsite.com/?q=non-quoted-phrase <-- Does not match
+   Result: exact+phrase
+  Comment: Automatically decodes %22 into literal quotes (") for matching and capturing.
+
+ Cleaner Titles for Spaces and Symbols:
+ --------------------------------------
+   Search: topic=([^&]+)
+    Title: Topic: $1
+  Tab URL: https://docs.example.com/search?topic=My%20Project%2BDesign <-- Matches
+  Tab URL: https://docs.example.com/search?q=something-else <-- Does not match
+   Result: Topic: My Project+Design
+  Comment: Decodes %20 (space) and %2B (+) in the captured group for a human-readable title.
+
+ International/Unicode Support:
+ ------------------------------
+   Search: q=(你好)
+    Title: $1
+  Tab URL: https://example.com/search?q=%E4%BD%A0%E5%A5%BD <-- Matches
+  Tab URL: https://example.com/search?q=%E4%B8%96%E7%95%8C <-- Does not match
+   Result: 你好
+  Comment: Decodes UTF-8 encoding so you can use actual Unicode characters in your search patterns.
 ```
