@@ -33,7 +33,7 @@ Matching Examples:
 
  Specific Domain Example:
  ------------------------
-    Search: google.com
+    Search: google\.com
      Title: Google (USA)
    Tab URL: https://www.google.com/search?client=firefox-b-1-d&q=url+regex+examples
     Result: Google (USA)
@@ -47,7 +47,7 @@ Matching Examples:
    Tab URL: https://support.mozilla.org/en-US/kb/search-firefox-address-bar
    Tab URL: https://sigmaos.com/tips/browsers/how-to-copy-url-on-mozilla-firefox
    Tab URL: https://www.cnet.com/tech/computing/mozilla-streamlines-firefox-in-browser-rejuvenation-project/
-   Tab URL: https://www.wikihow.com/Remove-Bing-from-Firefox <-- Will not match if "case sensitive" is on
+   Tab URL: https://www.wikihow.com/Remove-Bing-from-Firefox <-- Will not match as is case sensitive
     Result: Firefox related
    Comment: Matches the substring "firefox" and replaces the title with "Firefox related"
 
