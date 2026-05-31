@@ -112,3 +112,63 @@ This page provides various regex search patterns and title replacement templates
 | **Sample Tab URL** | `https://example.com/search?q=%E4%BD%A0%E5%A5%BD` *(Matches)*<br>`https://example.com/search?q=%E4%B8%96%E7%95%8C` *(Does not match)* |
 | **Resulting Title** | `你好` |
 | **Explanation** | Decodes UTF-8 encoding so you can use actual Unicode characters in your search patterns. |
+
+---
+
+## Advanced Formatting & Method Chaining (v1.3.0+)
+
+Title-Tamer supports dot-notation method chains on regex capture groups. This allows you to sanitize, format, and limit the length of captured URL segments before they are inserted into your tab title.
+
+### Upper Casing & Trimming
+| Field | Details |
+| :--- | :--- |
+| **Search Pattern** | `jira\.com\/browse\/([^/]+)` |
+| **Title Template** | `Ticket: $1.upper().trim()` |
+| **Sample Tab URL** | `https://jira.com/browse/%20tit-123%20` |
+| **Resulting Title** | `Ticket: TIT-123` |
+| **Explanation** | Capture groups are automatically decoded (converting `%20` to spaces) before methods run. `.upper()` converts it to uppercase, and `.trim()` strips the surrounding spaces. |
+
+### Replacing & Title Casing Slugs
+| Field | Details |
+| :--- | :--- |
+| **Search Pattern** | `wiki\/([^/]+)` |
+| **Title Template** | `Wiki: $1.replace("_", " ").title()` |
+| **Sample Tab URL** | `https://en.wikipedia.org/wiki/advanced_string_formatting` |
+| **Resulting Title** | `Wiki: Advanced String Formatting` |
+| **Explanation** | Replaces underscores with spaces and capitalizes the first letter of each word (Title Case). |
+
+### Title Truncation with Suffix
+| Field | Details |
+| :--- | :--- |
+| **Search Pattern** | `article\/([^/]+)` |
+| **Title Template** | `$1.limit(15, "...")` |
+| **Sample Tab URL** | `https://blog.com/article/unnecessarily-long-slug-here` |
+| **Resulting Title** | `unnecessarily-l...` |
+| **Explanation** | Truncates the text to a maximum of 15 characters and appends `...` only if the text was actually truncated. |
+
+### Title Truncation without Suffix
+| Field | Details |
+| :--- | :--- |
+| **Search Pattern** | `article\/([^/]+)` |
+| **Title Template** | `$1.limit(10)` |
+| **Sample Tab URL** | `https://blog.com/article/unnecessarily-long-slug-here` |
+| **Resulting Title** | `unnecessar` |
+| **Explanation** | Truncates the text to a maximum of 10 characters with no trailing suffix (default behavior when only the length is specified). |
+
+### Slice Sub-segments
+| Field | Details |
+| :--- | :--- |
+| **Search Pattern** | `code\/([^/]+)` |
+| **Title Template** | `Code: $1.slice(0, 4)` |
+| **Sample Tab URL** | `https://example.com/code/abcdefg` |
+| **Resulting Title** | `Code: abcd` |
+| **Explanation** | Extracts a substring starting from index 0 up to (but not including) index 4. |
+
+### Graceful Fallback Safety
+| Field | Details |
+| :--- | :--- |
+| **Search Pattern** | `wiki\/([^/]+)` |
+| **Title Template** | `$1.invalidMethod().upper()` |
+| **Sample Tab URL** | `https://en.wikipedia.org/wiki/slug` |
+| **Resulting Title** | `$1.invalidMethod().upper()` |
+| **Explanation** | If an unknown method or syntax error is encountered, Title-Tamer falls back safely to treating the expression as literal text rather than crashing. |
